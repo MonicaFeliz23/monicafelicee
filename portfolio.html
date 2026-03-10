@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Monica Felice Olajay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f2ee;
+      --mid: #888;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--white);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(245,242,238,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,...");
+      pointer-events: none;
+      z-index: 9000;
+      opacity: 0.35;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      mix-blend-mode: difference;
+    }
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      position: relative;
+      opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--white);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* HERO */
+    #hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 10vw;
+      overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute;
+      bottom: -4vw; right: -2vw;
+      font-family: 'Playfair Display', serif;
+      font-size: 22vw;
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 9vw, 130px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.4s;
+    }
+    .hero-name span { display: block; font-style: italic; font-weight: 400; }
+    .hero-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(16px, 1.8vw, 22px);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(245,242,238,0.55);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-top: 32px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.7s;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.2s;
+    }
+    .hero-scroll span {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(245,242,238,0.4), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    /* PHOTO */
+    .hero-photo-wrap {
+      position: absolute;
+      right: 8vw; top: 50%;
+      transform: translateY(-50%);
+      width: clamp(240px, 30vw, 440px);
+      opacity: 0;
+      animation: fadeUp 1.2s ease forwards 0.6s;
+    }
+    .hero-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+    }
+    .hero-photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -12px -12px 12px 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      z-index: 0;
+      transition: transform 0.6s ease;
+    }
+    .hero-photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 12px -12px -12px 12px;
+      border: 1px solid rgba(255,255,255,0.06);
+      z-index: 0;
+    }
+    .hero-photo-wrap:hover .hero-photo-frame::before {
+      transform: translate(4px, -4px);
+    }
+    .hero-photo-frame img {
+      position: relative;
+      z-index: 1;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      filter: grayscale(15%) contrast(1.05);
+      transition: filter 0.5s ease;
+    }
+    .hero-photo-wrap:hover img {
+      filter: grayscale(0%) contrast(1.1);
+    }
+    .hero-photo-tag {
+      position: absolute;
+      bottom: -36px; left: 0;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    /* ABOUT */
+    #about {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-left {
+      padding: 12vh 6vw 12vh 10vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+    .about-right {
+      padding: 12vh 10vw 12vh 6vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 30px; height: 1px;
+      background: var(--mid);
+    }
+    .about-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 4.5vw, 68px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 36px;
+    }
+    .about-heading em { font-style: italic; font-weight: 400; }
+    .about-text {
+      font-size: clamp(16px, 1.3vw, 20px);
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(245,242,238,0.7);
+    }
+    .about-text p + p { margin-top: 20px; }
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 60px;
+    }
+    .stat-item {
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .stat-item:hover { background: rgba(255,255,255,0.03); }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: 8px;
+    }
+
+    /* CONNECT */
+    #connect {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16vh 10vw;
+      position: relative;
+      border-top: 1px solid var(--border);
+    }
+    .connect-inner { max-width: 900px; }
+    .connect-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 7vw, 100px);
+      font-weight: 900;
+      line-height: 0.95;
+      margin-bottom: 72px;
+    }
+    .connect-title em { font-style: italic; font-weight: 400; }
+    .social-list { list-style: none; border-top: 1px solid var(--border); }
+    .social-item { border-bottom: 1px solid var(--border); }
+    .social-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 0;
+      text-decoration: none;
+      color: var(--white);
+      transition: padding-left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .social-link::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0;
+      background: rgba(255,255,255,0.03);
+      transition: width 0.4s ease;
+    }
+    .social-link:hover::before { width: 100%; }
+    .social-link:hover { padding-left: 20px; }
+    .social-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 3vw, 44px);
+      font-weight: 700;
+    }
+    .social-handle {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--mid);
+      text-transform: uppercase;
+    }
+    .social-arrow {
+      font-size: 28px;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .social-link:hover .social-arrow { opacity: 1; transform: translateX(0); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 10vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-name { font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic; }
+    .footer-copy {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--mid);
+      text-transform: uppercase;
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 18s linear infinite;
+    }
+    .marquee-track span {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-style: italic;
+      letter-spacing: 0.1em;
+      color: var(--mid);
+      padding: 0 40px;
+    }
+    .marquee-track span::before {
+      content: '✦';
+      margin-right: 40px;
+      font-style: normal;
+      font-size: 8px;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      #hero { padding: 0 6vw; }
+      .hero-photo-wrap { display: none; }
+      #about { grid-template-columns: 1fr; }
+      .about-left { padding: 10vh 6vw; border-right: none; border-bottom: 1px solid var(--border); }
+      .about-right { padding: 10vh 6vw; }
+      #connect { padding: 10vh 6vw; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">M.F.O</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-text">MFO</div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-frame">
+        <img src="photo.jpg" alt="Monica Felice Olajay" />
+        
+      </div>
+      <div class="hero-photo-tag">Monica Felice Olajay</div>
+    </div>
+    <p class="hero-eyebrow">Welcome to my space</p>
+    <h1 class="hero-name">
+      Monica<br>
+      <span>Felice</span>
+      Olajay
+    </h1>
+    <p class="hero-desc">
+      A first year computer science student.
+    </p>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Monica Felice Olajay</span>
+      <span>Dreamer</span>
+      <span>Passionate</span>
+      <span>Optimistic</span>
+      <span>Authentic</span>
+      <!-- repeated 4x for seamless loop -->
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-left">
+      <div class="section-label reveal">About Me</div>
+      <h2 class="about-heading reveal">More than<br>just a <em>name.</em></h2>
+      <div class="about-text reveal">
+        <p>Hello! I'm Monica Felice Olajay—a bold, curious, and deeply expressive individual</p>
+        <p>From the people I meet to the places I explore, I find meaning in connection and I value them.</p>
+      </div>
+      <div class="stat-row reveal">
+        <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Curiosity</div></div>
+        <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Authenticity</div></div>
+        <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Passionate</div></div>
+        <div class="stat-item"><div class="stat-num">1</div><div class="stat-label">Always a dreamer</div></div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="section-label reveal">Introduction</div>
+      <div class="about-text reveal">
+        <p>My name is Monica Felice Olajay, and I am a passionate student who is willing to learn everything about technology.</p>
+        <p>With a heart rooted in empathy and a mind that never stops questioning.</p>
+        <p>I value genuine human connection above all</p>
+        <p style="color: rgba(245,242,238,0.4); font-style: italic;">
+          "She is made of the things she's survived<br>and the things she's dared to dream."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section id="connect">
+    <div class="connect-inner">
+      <h2 class="connect-title reveal">Let's<br><em>connect.</em></h2>
+      <ul class="social-list reveal">
+        <li class="social-item">
+          <a href="https://www.facebook.com/felizuhhh/" target="_blank" class="social-link">
+            <div>
+              <div class="social-name">Facebook</div>
+              <div class="social-handle">Monica Felicee</div>
+            </div>
+            <span class="social-arrow">→</span>
+          </a>
+        </li>
+        <li class="social-item">
+          <a href="https://www.instagram.com/____n1kzzz/" target="_blank" class="social-link">
+            <div>
+              <div class="social-name">Instagram</div>
+              <div class="social-handle">___n1kzzz</div>
+            </div>
+            <span class="social-arrow">→</span>
+          </a>
+        </li>
+        <li class="social-item">
+          <a href="mailto:olajaymonicafelicee@gmail.com" class="social-link">
+            <div>
+              <div class="social-name">Email</div>
+              <div class="social-handle">olajaymonicafelicee@gmail.com</div>
+            </div>
+            <span class="social-arrow">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Monica Felice Olajay</div>
+    <div class="footer-copy">© 2026 — All rights reserved</div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '20px';
+        cursor.style.height = '20px';
+        ring.style.width = '60px';
+        ring.style.height = '60px';
+        ring.style.borderColor = 'rgba(245,242,238,0.8)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '12px';
+        cursor.style.height = '12px';
+        ring.style.width = '40px';
+        ring.style.height = '40px';
+        ring.style.borderColor = 'rgba(245,242,238,0.5)';
+      });
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Hero parallax
+    const heroBg = document.querySelector('.hero-bg-text');
+    window.addEventListener('scroll', () => {
+      heroBg.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+    });
+  </script>
+</body>
+</html>
